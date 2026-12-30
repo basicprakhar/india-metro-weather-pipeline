@@ -164,7 +164,10 @@ def main():
         [st.Page(latest, title="Latest", default=True), st.Page(trend, title="Trend"), st.Page(compare, title="Compare")],
         position="top",
     )
-    page.run()
+    try:
+        page.run()
+    except OSError:  # includes HTTP errors from GitHub
+        st.error("Data is not available right now. Please try again later.")
     st.divider()
     st.caption(
         "Data: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), based on ERA5 from the Copernicus Climate Change "

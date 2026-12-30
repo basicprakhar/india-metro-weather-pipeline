@@ -39,6 +39,12 @@ def run(page):
     return result
 
 
+def test_missing_data_shows_a_plain_message(monkeypatch, tmp_path):
+    monkeypatch.setenv("WEATHER_DATA", str(tmp_path / "nothing"))
+    page = run("main")
+    assert page.error[0].value == "Data is not available right now. Please try again later."
+
+
 def test_latest_page_shows_newest_day():
     page = run("latest")
     assert "24 December 2026" in page.markdown[0].value
