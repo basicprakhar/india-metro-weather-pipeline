@@ -7,7 +7,8 @@ models:
     staging:
       +materialized: view
     marts:
-      +materialized: table
+      # Written as Parquet files for the dashboard
+      +materialized: external
 
 flags:
   send_anonymous_usage_stats: false

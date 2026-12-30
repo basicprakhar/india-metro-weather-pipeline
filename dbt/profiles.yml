@@ -4,3 +4,4 @@ weather:
     dev:
       type: duckdb
       path: ../data/weather.duckdb
+      external_root: ../data
