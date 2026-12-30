@@ -48,6 +48,8 @@ def fetch_daily_weather(city, start_date, end_date):
             "end_date": end_date,
             "daily": ",".join(DAILY_VARIABLES),
             "timezone": "Asia/Kolkata",
+            # The default mixes sources over time, which would show up as a false trend.
+            "models": "era5",
         }
     )
     daily = _get_json(f"{API_URL}?{query}")["daily"]

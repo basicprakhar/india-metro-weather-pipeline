@@ -81,6 +81,7 @@ def test_returns_one_row_per_day(api):
     assert query["start_date"] == ["2026-12-01"]
     assert query["end_date"] == ["2026-12-02"]
     assert query["timezone"] == ["Asia/Kolkata"]
+    assert query["models"] == ["era5"]
 
 
 def test_waits_in_proportion_to_calls_used(api):
