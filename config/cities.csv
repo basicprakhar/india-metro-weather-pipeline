@@ -1,15 +1,15 @@
-city,latitude,longitude
-Delhi,28.65195,77.23149
-Mumbai,19.07283,72.88261
-Kolkata,22.56263,88.36304
-Chennai,13.08784,80.27847
-Bengaluru,12.97194,77.59369
-Hyderabad,17.38405,78.45636
-Ahmedabad,23.02579,72.58727
-Pune,18.51957,73.85535
-Noida,28.58,77.33
-Gurugram,28.4601,77.02635
-Agra,27.18333,78.01667
-Mathura,27.5035,77.67215
-Lucknow,26.83928,80.92313
-Varanasi,25.31668,83.01041
+city,state,latitude,longitude,is_coastal
+Delhi,Delhi,28.65195,77.23149,false
+Mumbai,Maharashtra,19.07283,72.88261,true
+Kolkata,West Bengal,22.56263,88.36304,false
+Chennai,Tamil Nadu,13.08784,80.27847,true
+Bengaluru,Karnataka,12.97194,77.59369,false
+Hyderabad,Telangana,17.38405,78.45636,false
+Ahmedabad,Gujarat,23.02579,72.58727,false
+Pune,Maharashtra,18.51957,73.85535,false
+Noida,Uttar Pradesh,28.58,77.33,false
+Gurugram,Haryana,28.4601,77.02635,false
+Agra,Uttar Pradesh,27.18333,78.01667,false
+Mathura,Uttar Pradesh,27.5035,77.67215,false
+Lucknow,Uttar Pradesh,26.83928,80.92313,false
+Varanasi,Uttar Pradesh,25.31668,83.01041,false
