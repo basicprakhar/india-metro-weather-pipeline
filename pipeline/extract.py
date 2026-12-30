@@ -20,7 +20,8 @@ DAILY_VARIABLES = [
 ]
 
 # The free tier allows 5,000 calls per hour, and a long date range counts as many calls.
-# shortcut: the 10,000 per day limit is not tracked, handle it in the backfill.
+# shortcut: the 10,000 per day limit is not tracked. The full backfill needs about 6,600
+# calls, track it if the city list grows past 20.
 SECONDS_PER_CALL = 3600 / 5000
 # Together longer than the API's one-minute limit window.
 RETRY_WAITS = [5, 20, 60]
