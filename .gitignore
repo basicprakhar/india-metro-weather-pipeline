@@ -5,6 +5,7 @@ __pycache__/
 
 # Secrets
 .env
+.streamlit/secrets.toml
 
 # Generated data (published to the separate `data` branch)
 /data/
