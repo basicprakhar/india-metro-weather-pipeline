@@ -23,7 +23,8 @@ def sample_data(tmp_path, monkeypatch):
             "year": [2025, 2026] * 2,
             "is_complete_year": [True, False] * 2,
             **dict.fromkeys(
-                ["avg_max_temp_c", "avg_mean_temp_c", "total_rain_mm", "heatwave_days", "heavy_rain_days"], 1.0
+                ["avg_max_temp_c", "avg_min_temp_c", "avg_mean_temp_c", "total_rain_mm", "heatwave_days", "heavy_rain_days"],
+                1.0,
             ),
         }
     )

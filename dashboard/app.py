@@ -15,6 +15,7 @@ COLORS = ["#257de0", "#f47230", "#00b894", "#f2a600"]
 BLUE, ORANGE = COLORS[:2]
 METRICS = {
     "Average daily maximum (°C)": "avg_max_temp_c",
+    "Average daily minimum (°C)": "avg_min_temp_c",
     "Average temperature (°C)": "avg_mean_temp_c",
     "Total rain (mm)": "total_rain_mm",
     "Heatwave days": "heatwave_days",
@@ -34,7 +35,7 @@ def complete_years():
 
 
 def year_axis():
-    return alt.X("year:Q", title=None, axis=alt.Axis(format="d", grid=False), scale=alt.Scale(nice=False))
+    return alt.X("year:Q", title=None, axis=alt.Axis(format="d", grid=False), scale=alt.Scale(nice=False, padding=10))
 
 
 def latest():
