@@ -1,0 +1,42 @@
+name: Daily refresh
+
+on:
+  schedule:
+    - cron: "23 1 * * *" # 06:53 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Two runs at once could overwrite each other's data.
+concurrency: refresh
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      # The data branch holds the contents of the data folder.
+      - uses: actions/checkout@v7
+        with:
+          ref: data
+          path: data
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pipeline.refresh
+      # A failed test stops the job here, so bad data is never published.
+      - run: dbt build
+        working-directory: dbt
+      - name: Publish data
+        working-directory: data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add raw/*.parquet *.parquet
+          # Keep one commit only, otherwise the repo grows by the full data size every day.
+          git commit --amend --reset-author -m "Data refreshed on $(date -u +%F)"
+          git push --force origin HEAD:data
