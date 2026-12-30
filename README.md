@@ -114,9 +114,10 @@ To add a city, add one line to `config/cities.csv`.
 ## Limits of the data
 
 - ERA5 is a weather model (reanalysis), not station readings. Each value covers an area of roughly 25 km, so local peaks are smoothed and extreme days can be undercounted.
+- Summer maximums are too low compared with weather stations. In NOAA station records for 2015, 2019 and 2024, the average daily maximum in May and June was 0.7 to 3.4°C higher than ERA5 at two Delhi stations. In Agra it was 0.8 to 1.8°C higher in 2015 and 2019 (too few station days in 2024). In December and January the difference was about 2°C or less, in either direction. Real heatwave days are therefore probably more frequent than shown here.
 - Data arrives about 6 days late.
 - A day here runs from midnight to midnight. IMD measures daily rain from 8:30 AM to 8:30 AM.
 
 ## Credits
 
-Weather data by [Open-Meteo](https://open-meteo.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), based on ERA5 from the Copernicus Climate Change Service.
+Weather data by [Open-Meteo](https://open-meteo.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), based on ERA5 from the Copernicus Climate Change Service. Station records for the comparison come from the NOAA Global Summary of the Day.
