@@ -23,7 +23,7 @@ METRICS = {
 }
 
 
-@st.cache_data(ttl="1h")
+@st.cache_data(ttl="10m")
 def load(table):
     return pd.read_parquet(f"{DATA}/{table}.parquet")
 
