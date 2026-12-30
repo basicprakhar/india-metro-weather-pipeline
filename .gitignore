@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Secrets
+.env
+
+# Generated data (published to the separate `data` branch)
+/data/
+*.duckdb
+*.duckdb.wal
+
+# dbt output
+target/
+dbt_packages/
+logs/
