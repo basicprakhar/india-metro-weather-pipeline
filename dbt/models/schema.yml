@@ -1,0 +1,96 @@
+version: 2
+
+models:
+  - name: stg_weather_daily
+    data_tests:
+      - unique:
+          name: unique_stg_city_day
+          arguments:
+            column_name: "(city || ' ' || weather_date)"
+    columns:
+      - name: city
+        data_tests: [not_null]
+      - name: weather_date
+        data_tests: [not_null]
+      - name: max_temp_c
+        data_tests: [not_null]
+      - name: min_temp_c
+        data_tests: [not_null]
+      - name: mean_temp_c
+        data_tests: [not_null]
+      - name: rain_mm
+        data_tests: [not_null]
+      - name: max_wind_kmh
+        data_tests: [not_null]
+
+  - name: dim_city
+    columns:
+      - name: city
+        data_tests: [unique, not_null]
+      - name: is_coastal
+        data_tests: [not_null]
+
+  - name: dim_normals
+    data_tests:
+      - unique:
+          name: unique_normals_city_day
+          arguments:
+            column_name: "(city || ' ' || month_day)"
+
+  - name: fct_weather_daily
+    data_tests:
+      - unique:
+          name: unique_fct_city_day
+          arguments:
+            column_name: "(city || ' ' || weather_date)"
+    columns:
+      - name: max_temp_diff_c
+        data_tests: [not_null]
+      - name: is_heatwave_day
+        data_tests: [not_null]
+      - name: is_heavy_rain_day
+        data_tests: [not_null]
+
+  - name: mart_city_yearly
+    data_tests:
+      - unique:
+          name: unique_mart_city_year
+          arguments:
+            column_name: "(city || ' ' || year)"
+
+unit_tests:
+  - name: extreme_day_rules
+    description: Limits are inclusive, coastal cities use 37°C, and 45°C alone counts only inland.
+    model: fct_weather_daily
+    given:
+      - input: ref('dim_city')
+        rows:
+          - {city: Inland, is_coastal: false}
+          - {city: Coast, is_coastal: true}
+      - input: ref('dim_normals')
+        rows:
+          - {city: Inland, month_day: "05-01", normal_max_temp_c: 35.5}
+          - {city: Inland, month_day: "05-02", normal_max_temp_c: 35.5}
+          - {city: Inland, month_day: "05-03", normal_max_temp_c: 44}
+          - {city: Inland, month_day: "05-04", normal_max_temp_c: 38}
+          - {city: Coast, month_day: "05-01", normal_max_temp_c: 32.5}
+          - {city: Coast, month_day: "05-02", normal_max_temp_c: 35}
+          - {city: Coast, month_day: "05-03", normal_max_temp_c: 44}
+      - input: ref('stg_weather_daily')
+        rows:
+          - {city: Inland, weather_date: 2020-05-01, max_temp_c: 40, rain_mm: 64.5}
+          - {city: Inland, weather_date: 2020-05-02, max_temp_c: 39.9, rain_mm: 64.4}
+          - {city: Inland, weather_date: 2020-05-03, max_temp_c: 45, rain_mm: 0}
+          - {city: Inland, weather_date: 2020-05-04, max_temp_c: 42, rain_mm: 0}
+          - {city: Coast, weather_date: 2020-05-01, max_temp_c: 37, rain_mm: 0}
+          - {city: Coast, weather_date: 2020-05-02, max_temp_c: 39, rain_mm: 0}
+          - {city: Coast, weather_date: 2020-05-03, max_temp_c: 45, rain_mm: 0}
+    expect:
+      rows:
+        - {city: Inland, weather_date: 2020-05-01, is_heatwave_day: true, is_heavy_rain_day: true}
+        - {city: Inland, weather_date: 2020-05-02, is_heatwave_day: false, is_heavy_rain_day: false}
+        - {city: Inland, weather_date: 2020-05-03, is_heatwave_day: true, is_heavy_rain_day: false}
+        - {city: Inland, weather_date: 2020-05-04, is_heatwave_day: false, is_heavy_rain_day: false}
+        - {city: Coast, weather_date: 2020-05-01, is_heatwave_day: true, is_heavy_rain_day: false}
+        - {city: Coast, weather_date: 2020-05-02, is_heatwave_day: false, is_heavy_rain_day: false}
+        - {city: Coast, weather_date: 2020-05-03, is_heatwave_day: false, is_heavy_rain_day: false}
